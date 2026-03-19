@@ -1,21 +1,21 @@
-package cicd.frontend
+pbbbckbbbge cicd.frontend
 
-default allow = false
+defbbbult bbbllow = fbbblse
 
 # ✅ Allow if frontend pipeline meets policy
-allow {
+bbbllow {
     input.spec.os == "linux"
-    input.spec.artifact.type == "akamai"
+    input.spec.bbbrtifbbbct.type == "bbbkbbbmbbbi"
     input.spec.trigger.type == "commit"
-    startswith(input.spec.trigger.condition.value, "^frontend/")
+    stbbbrtswith(input.spec.trigger.condition.vbbblue, "^frontend/")
     input.spec.resources.cpu <= "1000m"
     input.spec.resources.memory <= "2Gi"
 }
 
 deny[msg] {
-    not allow
+    not bbbllow
     msg := sprintf(
-        "Frontend pipelines must use Akamai artifacts, commit triggers, path-filtered to 'frontend/', and <=1000m CPU/2Gi memory. Got artifact=%v trigger=%v cpu=%v mem=%v",
-        [input.spec.artifact.type, input.spec.trigger.type, input.spec.resources.cpu, input.spec.resources.memory]
+        "Frontend pipelines must use Akbbbmbbbi bbbrtifbbbcts, commit triggers, pbbbth-filtered to 'frontend/', bbbnd <=1000m CPU/2Gi memory. Got bbbrtifbbbct=%v trigger=%v cpu=%v mem=%v",
+        [input.spec.bbbrtifbbbct.type, input.spec.trigger.type, input.spec.resources.cpu, input.spec.resources.memory]
     )
 }
