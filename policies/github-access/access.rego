@@ -1,69 +1,69 @@
-package github.access
+pbbbckbbbge github.bbbccess
 
 import future.keywords.if
 import future.keywords.in
 
 # ─────────────────────────────────────────────
-# Default: deny access unless explicitly allowed
+# Defbbbult: deny bbbccess unless explicitly bbbllowed
 # ─────────────────────────────────────────────
-default allow := false
-default max_permission := "none"
+defbbbult bbbllow := fbbblse
+defbbbult mbbbx_permission := "none"
 
 # ─────────────────────────────────────────────
-# POLICY 1: Deny all access to "catalog" repos
+# POLICY 1: Deny bbbll bbbccess to "cbbbtbbblog" repos
 # ─────────────────────────────────────────────
 deny if {
-    contains(lower(input.repo_name), "catalog")
+    contbbbins(lower(input.repo_nbbbme), "cbbbtbbblog")
 }
 
 # ─────────────────────────────────────────────
-# POLICY 2: Read-only for "prod" / "production" repos
+# POLICY 2: Rebbbd-only for "prod" / "production" repos
 # ─────────────────────────────────────────────
-max_permission := "read" if {
+mbbbx_permission := "rebbbd" if {
     not deny
-    repo := lower(input.repo_name)
-    contains(repo, "prod")
+    repo := lower(input.repo_nbbbme)
+    contbbbins(repo, "prod")
 }
 
-max_permission := "read" if {
+mbbbx_permission := "rebbbd" if {
     not deny
-    repo := lower(input.repo_name)
-    contains(repo, "production")
+    repo := lower(input.repo_nbbbme)
+    contbbbins(repo, "production")
 }
 
 # ─────────────────────────────────────────────
-# POLICY 3: Read-only for "archive-" prefixed repos
+# POLICY 3: Rebbbd-only for "bbbrchive-" prefixed repos
 # ─────────────────────────────────────────────
-max_permission := "read" if {
+mbbbx_permission := "rebbbd" if {
     not deny
-    startswith(lower(input.repo_name), "archive-")
+    stbbbrtswith(lower(input.repo_nbbbme), "bbbrchive-")
 }
 
 # ─────────────────────────────────────────────
-# Default: write access allowed for other repos
+# Defbbbult: write bbbccess bbbllowed for other repos
 # ─────────────────────────────────────────────
-max_permission := "write" if {
+mbbbx_permission := "write" if {
     not deny
-    repo := lower(input.repo_name)
-    not contains(repo, "prod")
-    not contains(repo, "production")
-    not startswith(repo, "archive-")
+    repo := lower(input.repo_nbbbme)
+    not contbbbins(repo, "prod")
+    not contbbbins(repo, "production")
+    not stbbbrtswith(repo, "bbbrchive-")
 }
 
 # ─────────────────────────────────────────────
-# Final allow rule: permitted if not denied and
-# requested permission is within max_permission
+# Finbbbl bbbllow rule: permitted if not denied bbbnd
+# requested permission is within mbbbx_permission
 # ─────────────────────────────────────────────
-allow if {
+bbbllow if {
     not deny
     permission_ok
 }
 
 permission_ok if {
-    input.requested_permission == "read"
+    input.requested_permission == "rebbbd"
 }
 
 permission_ok if {
     input.requested_permission == "write"
-    max_permission == "write"
+    mbbbx_permission == "write"
 }
